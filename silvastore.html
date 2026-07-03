@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap" rel="stylesheet"/>
+  <!--favicon-->
+  <link id="favicon" rel="icon" type="image/png" href="imgs/icon.png">
+<title>Silva Store</title>
+<link rel="stylesheet" href="src/ss.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">Silva Store</div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li>
+        <button class="cart-btn" id="cartBtn" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24"><path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.44c-.16.28-.25.61-.25.97 0 1.1.9 2 2 2h12v-2h-11.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1h-14.32l-.94-2zm2 17c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="home" class="container">
+  <div class="tech-circle">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <div class="list">
+    <div class="item active" data-id="watch">
+      <div class="product-img">
+        <img src="imgs/apple-watch.png" alt="Apple Watch" onerror="this.style.display='none'"/>
+      </div>
+      <div class="content">
+        <p class="product-tag">Novo Lançamento</p>
+        <p class="product-name">Apple Watch Series 10</p>
+        <p class="description">
+          O smartwatch mais avançado do mercado. Monitoramento completo de
+          saúde, GPS integrado, tela AMOLED de alta resolução e bateria de
+          longa duração. Perfeito para acompanhar seu estilo de vida ativo.
+        </p>
+        <button class="btn hero-add" data-id="watch">Saiba Mais</button>
+      </div>
+    </div>
+
+    <div class="item" data-id="airpods">
+      <div class="product-img">
+        <img src="imgs/air-pods.png" alt="Air Pods" onerror="this.style.display='none'"/>
+      </div>
+      <div class="content">
+        <p class="product-tag">Som Premium</p>
+        <p class="product-name">Air Pods</p>
+        <p class="description">
+          Experimente o som em sua forma mais pura. Cancelamento de ruído
+          adaptativo, qualidade de áudio excepcional e design ergonômico
+          para o máximo conforto. Sua música nunca soou tão bem.
+        </p>
+        <button class="btn hero-add" data-id="airpods">Saiba Mais</button>
+      </div>
+    </div>
+
+    <div class="item" data-id="vision">
+      <div class="product-img">
+        <img src="imgs/vision-pro.png" alt="Vision Pro" onerror="this.style.display='none'"/>
+      </div>
+      <div class="content">
+        <p class="product-tag">Alta Performance</p>
+        <p class="product-name">Vision Pro</p>
+        <p class="description">
+          Realidade aumentada imersiva com o Apple Vision Pro: inovação ao
+          alcance dos olhos.
+        </p>
+        <button class="btn hero-add" data-id="vision">Saiba Mais</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrows">
+    <button class="arrows-btn" id="prev" aria-label="Anterior">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" viewBox="0 0 16 16">
+        <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
+      </svg>
+    </button>
+    <button class="arrows-btn" id="next" aria-label="Próximo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" viewBox="0 0 16 16">
+        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="indicators">
+    <div class="numbers">01</div>
+    <div class="dots">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Role</span><div class="line"></div></div>
+</main>
+
+<!-- Catálogo -->
+<section id="produtos" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Loja Completa</p>
+    <h2 class="section-title">Nossos Produtos</h2>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid"></div>
+</section>
+
+<!-- Benefícios -->
+<section class="section" style="padding-top:7; padding-bottom:2;">
+  <div class="section-head reveal">
+    <p class="eyebrow">Por que comprar aqui</p>
+    <h2 class="section-title">Vantagens Silva Store</h2>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+      <h3>Frete Grátis</h3>
+      <p>Em compras acima de R$ 499 para todo o Brasil.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4z"/></svg>
+      <h3>Garantia Apple</h3>
+      <p>Todos os produtos com garantia oficial de 1 ano.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <h3>Pagamento Seguro</h3>
+      <p>Cartão, Pix ou boleto — parcele em até 12x.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <svg viewBox="0 0 24 24"><path d="M17 3H3v14h14zM17 8h4l3 3v6h-7z"/><circle cx="7" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg>
+      <h3>Entrega Rápida</h3>
+      <p>Retirada em loja no mesmo dia em BH e região.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contato-->
+<section id="contato" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Fale com a gente</p>
+    <h2 class="section-title">Contato</h2>
+  </div>
+
+  <form class="contact-wrap reveal" id="contactForm">
+    <div class="field">
+      <input type="text" id="cName" required />
+      <label for="cName">Nome</label>
+    </div>
+    <div class="field">
+      <input type="email" id="cEmail" required />
+      <label for="cEmail">E-mail</label>
+    </div>
+    <div class="field">
+      <textarea id="cMsg" required></textarea>
+      <label for="cMsg">Mensagem</label>
+    </div>
+    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="left">
+        © 2026 Silva Store — Loja demonstrativa. Todos os direitos reservados.
+    </div>
+
+    <div class="right">
+        <a href="https://miguelpoquiviqui.github.io/miguel/">
+            Site Desenvolvido por Miguel Poquiviqui.
+        </a>
+    </div>
+</footer>
+
+<!-- Carrinho -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Seu Carrinho</h2>
+    <button class="close-cart" id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Seu carrinho está vazio.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Finalizar Compra</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastMsg">Produto adicionado!</span>
+</div>
+
+<script src="src/ss.js"></script>
+
+</body>
+</html>
